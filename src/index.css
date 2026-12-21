@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Trebuchet MS", sans-serif;
+  --font-sans: "Manrope Variable", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Desk and paper */
+  --color-desk: #2a1466;
+  --color-paper: #f7f4fd;
+  --color-paper-2: #ebe4f9;
+
+  /* Ink and text */
+  --color-ink: #1d1236;
+  --color-muted: #5f5578;
+
+  /* Brand hues: violet 268°, lime 88° (opposite), sun 28° (violet + 120°).
+     Sun is kept for the main action only. */
+  --color-violet: #7b3ff2;
+  --color-lime: #a3f03f;
+  --color-sun: #ff9233;
+  --color-danger: #d72645;
+
+  /* shadcn/ui semantic tokens */
+  --color-background: #f7f4fd;
+  --color-foreground: #1d1236;
+  --color-card: #f7f4fd;
+  --color-card-foreground: #1d1236;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1d1236;
+  --color-primary: #ff9233;
+  --color-primary-foreground: #1d1236;
+  --color-secondary: #ebe4f9;
+  --color-secondary-foreground: #1d1236;
+  --color-accent: #ebe4f9;
+  --color-accent-foreground: #1d1236;
+  --color-muted-foreground: #5f5578;
+  --color-destructive: #d72645;
+  --color-destructive-foreground: #ffffff;
+  --color-border: rgba(29, 18, 54, 0.14);
+  --color-input: rgba(29, 18, 54, 0.45);
+  --color-ring: #7b3ff2;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
+  --radius-4xl: 1.5rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+    background-color: var(--color-desk);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-desk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-violet);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+}
+
+/* ---------- Backdrop: violet desk with a printed dot texture ---------- */
+
+.desk {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--color-desk);
+  background-image: radial-gradient(rgba(247, 244, 253, 0.14) 1px, transparent 1.4px);
+  background-size: 20px 20px;
+}
+
+/* ---------- Surfaces ---------- */
+
+/* Glass is used only where content passes underneath it: the sticky top bar. */
+.glass-bar {
+  background: rgba(247, 244, 253, 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1.5px solid rgba(29, 18, 54, 0.14);
+}
+
+.paper-sheet {
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  box-shadow: 10px 10px 0 rgba(12, 5, 36, 0.45);
+}
+
+/* ---------- Numbers and data ---------- */
+
+.money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: -0.035em;
+}
+
+/* ---------- Motion: one load reveal, plus feedback on actions ---------- */
+
+.rise {
+  animation: rise 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Charts ---------- */
+
+.donut-segment {
+  transition: stroke-dasharray 600ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.pulse-bar {
+  transition: height 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+/* ---------- Scrollbars ---------- */
+
+.slim-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(29, 18, 54, 0.3) transparent;
+}
+
+.slim-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: rgba(29, 18, 54, 0.3);
+  border-radius: 9999px;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rise {
+    animation: none !important;
+  }
+
+  .donut-segment,
+  .pulse-bar {
+    transition: none !important;
+  }
+}
