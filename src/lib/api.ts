@@ -51,12 +51,16 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 
   if (!response.ok) {
-    const apiError = payload as Partial<ApiError> | null;
-    throw new ApiClientError(
-      apiError?.error ?? "Something went wrong. Try again.",
-      response.status,
-      apiError?.fields,
-    );
+    const apiError = (payload && typeof payload === "object" ? payload : null) as Partial<ApiError> | null;
+    const message =
+      typeof apiError?.error === "string" && apiError.error.trim()
+        ? apiError.error
+        : "Something went wrong. Try again.";
+    const fields =
+      apiError?.fields && typeof apiError.fields === "object"
+        ? apiError.fields
+        : undefined;
+    throw new ApiClientError(message, response.status, fields);
   }
 
   return payload as T;
